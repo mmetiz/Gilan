@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ماجراجویی در گیلان | بازی مطالعات اجتماعی</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800;900&family=Baloo+Bhaijaan+2:wght@600;700;800&display=swap');
+:root{--ink:#24324b;--pink:#ff77a8;--blue:#6bd3ef;--yellow:#ffe27a;--green:#8ee0ad}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:'Vazirmatn','Baloo Bhaijaan 2',sans-serif;color:var(--ink);background:linear-gradient(135deg,#b9efff,#d7f8e6 45%,#fff0c7);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 12% 18%,#fff9 0 7%,transparent 8%),radial-gradient(circle at 85% 12%,#fff8 0 9%,transparent 10%),linear-gradient(180deg,#c8f4ff99,#fff0 55%); }
+.wrap{max-width:780px;margin:auto;padding:16px}
+.glass{background:#ffffffb8;border:1px solid #ffffffd9;box-shadow:0 12px 35px #4e829833,inset 0 1px 0 #fff;border-radius:26px;backdrop-filter:blur(12px)}
+header{text-align:center;padding:20px;margin-bottom:14px;position:relative}
+h1{font-size:clamp(1.45rem,5vw,2.4rem);margin:0;color:#e34c85;font-weight:900;text-shadow:1px 2px #fff}
+.subtitle{margin:8px 0 0;font-weight:700}
+.badges{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px}.badge{background:#fff8c9;padding:5px 13px;border-radius:30px;font-weight:800}
+.screen{padding:20px;margin-bottom:14px}.hidden{display:none!important}
+input{width:100%;padding:14px;border:2px solid #a9dff0;border-radius:16px;font:inherit;font-size:1.05rem;background:#fff;margin:12px 0}
+button{border:0;border-radius:16px;padding:13px 20px;font:inherit;font-weight:900;cursor:pointer;transition:.15s;box-shadow:0 5px 0 #0001}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #0001}
+.primary{background:linear-gradient(135deg,#ff8bb5,#ffb6ce);color:#54213b}.option{display:block;width:100%;text-align:right;background:#fff;margin:10px 0;border:2px solid #d5edf4;color:var(--ink)}.option:hover{border-color:#72cce8;background:#f0fcff}.option.correct{background:#d9ffe5;border-color:#5ecb8a}.option.wrong{background:#ffe0e8;border-color:#ff7798}
+.progress{height:12px;background:#ffffffa8;border-radius:20px;overflow:hidden;margin:12px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,#ff8bb5,#ffe27a,#79d9a1);transition:.3s}
+.qtop{display:flex;justify-content:space-between;gap:10px;align-items:center;font-weight:800}.question{font-size:1.25rem;font-weight:900;margin:18px 0}.illustration{font-size:2rem;text-align:center;letter-spacing:8px;margin:4px}
+.feedback{text-align:center;min-height:45px;font-weight:900;font-size:1.1rem;padding:8px;color:#287a54}
+.small{font-size:.9rem;opacity:.85}
+footer{text-align:center;padding:12px;font-size:1.15rem;color:#9b2457;font-weight:900}
+#teacher{display:inline-block;background:#fff8;border:2px solid #ff9ec2;border-radius:30px;padding:4px 18px;box-shadow:0 4px 12px #f49bb344}
+.result{text-align:center}.score{font-size:3rem;color:#e34c85;font-weight:900}.stars{font-size:2rem}
+</style></head>
+<body><main class="wrap">
+<header class="glass"><h1>🌿 ماجراجویی در استان گیلان 🌊</h1><p class="subtitle">بازی شاد مطالعات اجتماعی ـ پایه ششم نیازهای ویژه</p><div class="badges"><span class="badge">🧭 گردشگر کوچولو</span><span class="badge">⭐ ۱۰ پرسش</span><span class="badge">🎒 یادگیری با شادی</span></div></header>
+<section id="welcome" class="screen glass"><div class="illustration">🏞️ 🚢 🌳 🐟</div><h2>سلام قهرمان! آماده سفر به گیلان هستی؟</h2><p>نامت را بنویس تا سفر آموزشی‌مان شروع شود.</p><input id="student" maxlength="30" placeholder="نام دانش‌آموز" autocomplete="given-name"><button class="primary" onclick="start()">🚀 شروع ماجراجویی</button><p class="small">برای شنیدن صدای تشویق، صدای گوشی را روشن کن.</p></section>
+<section id="game" class="screen glass hidden"><div class="qtop"><span id="who"></span><span id="count"></span></div><div class="progress"><div id="bar" class="bar"></div></div><div class="illustration" id="emoji">🌈</div><div id="question" class="question"></div><div id="choices"></div><div id="feedback" class="feedback" aria-live="polite"></div><button id="next" class="primary hidden" onclick="nextQ()">پرسش بعدی ➜</button></section>
+<section id="result" class="screen glass hidden result"><div class="illustration">🎉🏆🎉</div><h2 id="resultTitle">آفرین!</h2><div class="score" id="score"></div><div class="stars" id="stars"></div><p id="message"></p><button class="primary" onclick="restart()">🔁 دوباره بازی کنیم</button></section>
+<footer><span id="teacher">آموزگار: فاطمه دلیری</span></footer>
+</main>
+<script>
+const qs=[
+{q:"مرکز استان گیلان کدام شهر است؟",e:"🏙️",a:["رشت","بندر انزلی","لاهیجان"],c:0},
+{q:"گیلان در کنار کدام دریا قرار دارد؟",e:"🌊",a:["دریای عمان","دریای خزر","خلیج فارس"],c:1},
+{q:"کدام مورد از محصولات کشاورزی گیلان است؟",e:"🌾",a:["گندم","زیتون","موز"],c:1},
+{q:"مردم گیلان بیشتر به چه کارهایی مشغول‌اند؟",e:"🚜",a:["کارخانه‌داری فقط","کشاورزی و ماهیگیری","دامداری در بیابان"],c:1},
+{q:"گیلان یکی از استان‌های کدام بخش ایران است؟",e:"🗺️",a:["شمال ایران","جنوب ایران","مرکز ایران"],c:0},
+{q:"آب‌وهوای گیلان معمولاً چگونه است؟",e:"🌧️",a:["بارانی و معتدل","بسیار گرم و خشک","همیشه برفی"],c:0},
+{q:"در تصویر کدام آب‌وهوا با گیلان هماهنگ است؟",e:"☁️",a:["باران و سرسبزی","شنزار و آفتاب سوزان","برف و یخبندان همیشگی"],c:0},
+{q:"کدام غذا از غذاهای محلی گیلان است؟",e:"🍲",a:["میرزا قاسمی","پیتزا","همبرگر"],c:0},
+{q:"کدام مورد از صنایع دستی گیلان است؟",e:"🧶",a:["چای","ماهیگیری","بافتنی و صنایع دستی"],c:2},
+{q:"کدام ماهی در درس به‌عنوان ماهی دریای خزر آمده است؟",e:"🐟",a:["ازون‌برون","ماهی سفید","هر دو گزینه در تصویر درس دیده می‌شوند"],c:2}
+];
+let idx=0,score=0,locked=false,name="";
+function show(id){["welcome","game","result"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id))}
+function start(){name=document.getElementById("student").value.trim()||"دوست خوبم";idx=0;score=0;show("game");document.getElementById("who").textContent="🌟 "+name;loadQ()}
+function loadQ(){locked=false;let q=qs[idx];document.getElementById("count").textContent=`پرسش ${idx+1} از ${qs.length}`;document.getElementById("bar").style.width=(idx/qs.length*100)+"%";document.getElementById("emoji").textContent=q.e;document.getElementById("question").textContent=q.q;document.getElementById("feedback").textContent="یکی از گزینه‌ها را انتخاب کن 😊";document.getElementById("next").classList.add("hidden");let c=document.getElementById("choices");c.innerHTML="";q.a.forEach((v,i)=>{let b=document.createElement("button");b.className="option";b.textContent=["الف) ","ب) ","ج) "][i]+v;b.onclick=()=>answer(i,b);c.appendChild(b)})}
+function sound(ok){try{let ctx=new(window.AudioContext||window.webkitAudioContext)(),o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.type="sine";o.frequency.value=ok?660:220;g.gain.setValueAtTime(.12,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.32);o.start();o.stop(ctx.currentTime+.33);if(ok){setTimeout(()=>{let o2=ctx.createOscillator();o2.connect(g);o2.frequency.value=880;o2.start();o2.stop(ctx.currentTime+.18)},100)}}catch(e){}}
+function answer(i,b){if(locked)return;locked=true;let q=qs[idx],buttons=[...document.querySelectorAll(".option")];buttons.forEach(x=>x.disabled=true);let ok=i===q.c;if(ok){score++;b.classList.add("correct");document.getElementById("feedback").textContent=["آفرین! 🌟 چه پاسخ خوبی!","درست گفتی! 👏","تو یک ستاره‌ای! ⭐"][Math.floor(Math.random()*3)]}else{b.classList.add("wrong");buttons[q.c].classList.add("correct");document.getElementById("feedback").textContent="اشکالی ندارد عزیزم 💗 پاسخ درست سبز شده؛ با هم یاد می‌گیریم."}sound(ok);document.getElementById("next").textContent=idx===qs.length-1?"دیدن نتیجه 🏆":"بریم سؤال بعدی ➜";document.getElementById("next").classList.remove("hidden")}
+function nextQ(){idx++;if(idx<qs.length)loadQ();else finish()}
+function finish(){show("result");document.getElementById("bar").style.width="100%";document.getElementById("score").textContent=score+" از "+qs.length;document.getElementById("stars").textContent="⭐".repeat(Math.max(1,Math.round(score/2)));let m=score>=9?"فوق‌العاده بود! تو راهنمای دانای گیلان شدی! 🌈":score>=6?"آفرین! خیلی چیزها درباره گیلان یاد گرفتی. یک بار دیگر بازی کن تا ستاره‌های بیشتری بگیری!":"تلاش قشنگی کردی! با مرور درس و یک بازی دیگر، بهتر هم می‌شوی. من به تو ایمان دارم! 💪";document.getElementById("message").textContent=name+"، "+m;document.getElementById("resultTitle").textContent="پایان سفر، "+name+" جان!"}
+function restart(){show("welcome");document.getElementById("student").value=name}
+</script></body></html>
